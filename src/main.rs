@@ -22,7 +22,8 @@ fn create_tunnel() -> Result<(), Box<dyn std::error::Error>> {
     let mut buffer = [0_u8; 1504];
     loop {
         let bytes = dev.recv(&mut buffer)?;
-        eprintln!("Read {} bytes: {:x?}", bytes, &buffer[..bytes]);
+        let protocol = buffer[0] >> 4;
+        eprintln!("Read {} bytes from protocol IPv{}: {:x?}", bytes, protocol, &buffer[..bytes]);
     }
 
     // Ok(())
